@@ -1,0 +1,166 @@
+/*
+  What this controls: all form styling (inputs, dropdowns, error messages, alerts, loading button).
+  Edit this when: you want rounder/bigger fields, different error colors, or a different focus glow.
+*/
+
+.form {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  
+  .field__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .field__label span {
+    color: var(--color-accent);
+  }
+  
+  .field__control {
+    position: relative;
+  }
+  
+  .input {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--duration-med) var(--ease-out),
+      box-shadow var(--duration-med) var(--ease-out);
+  }
+  
+  .input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.7;
+  }
+  
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-glow);
+  }
+  
+  .input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgb(255 77 109 / 0.15);
+  }
+  
+  select.input {
+    padding-right: 3rem;
+    cursor: pointer;
+    appearance: none;
+  }
+  
+  select.input option,
+  select.input optgroup {
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+  }
+  
+  .field__control--select::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.2rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  
+  /* Keep browser autofill dark instead of bright yellow/white. */
+  .input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    box-shadow: 0 0 0 1000px var(--color-bg-elevated) inset;
+  }
+  
+  .field__hint {
+    min-height: 1.2em;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  
+  .field__error {
+    font-size: var(--text-sm);
+    color: var(--color-danger);
+  }
+  
+  .field__error:empty {
+    display: none;
+  }
+  
+  .form__alert {
+    padding: var(--space-md);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-md);
+  }
+  
+  .form__alert--warn {
+    border-color: var(--color-accent);
+  }
+  
+  .form__note {
+    font-size: var(--text-xs);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  
+  /* Hidden spam-trap field. */
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  
+  .btn__spinner {
+    display: none;
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: form-spin 0.7s linear infinite;
+  }
+  
+  .btn[data-loading="true"] {
+    gap: var(--space-xs);
+    cursor: progress;
+    opacity: 0.85;
+  }
+  
+  .btn[data-loading="true"] .btn__spinner {
+    display: inline-block;
+  }
+  
+  @keyframes form-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn__spinner {
+      animation-duration: 2s;
+    }
+  }

@@ -1,0 +1,69 @@
+/*
+  What this controls: the animated science background (particle canvas, glow, scanlines, vignette).
+  Edit this when: you want the background brighter, darker, or calmer.
+*/
+
+.science-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .science-bg canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .science-bg__glow {
+    position: absolute;
+    top: -30vmax;
+    left: 50%;
+    width: 70vmax;
+    height: 70vmax;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--color-glow), transparent 60%);
+    opacity: 0.3;
+    animation: sci-breathe 9s var(--ease-in-out) infinite;
+  }
+  
+  .science-bg__scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgb(0 212 255 / 0.025) 3px 4px
+    );
+  }
+  
+  .science-bg__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 0.55) 100%);
+  }
+  
+  .science-page .site-main,
+  .science-page [data-footer] {
+    position: relative;
+    z-index: var(--z-base);
+  }
+  
+  @keyframes sci-breathe {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .science-bg__glow {
+      animation: none;
+    }
+  }

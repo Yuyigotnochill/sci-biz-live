@@ -1,0 +1,138 @@
+/*
+  What this controls: layout of the Schedule page (controls row, vertical timeline, event cards).
+  Edit this when: you want a different timeline look or spacing.
+*/
+
+.sched-notice {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--wing-business);
+    background: rgb(232 197 71 / 0.06);
+    border: 1px solid var(--wing-business);
+    border-radius: var(--radius-md);
+  }
+  
+  .sched-controls {
+    display: grid;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .sched-wing {
+    margin-top: var(--space-sm);
+  }
+  
+  .sched-day {
+    margin-bottom: var(--space-lg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .tl {
+    position: relative;
+    display: grid;
+    gap: var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+  
+  .tl__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  
+  .tl__time {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+  
+  .tl__time--tba {
+    color: var(--color-muted);
+  }
+  
+  .tl__card {
+    padding: var(--space-lg);
+    background: linear-gradient(160deg, var(--color-surface), var(--color-bg-elevated));
+    border: 1px solid var(--color-border);
+    border-left-width: 3px;
+    border-radius: var(--radius-lg);
+  }
+  
+  .tl__item[data-wing="science"] .tl__card {
+    border-left-color: var(--wing-science);
+  }
+  
+  .tl__item[data-wing="business"] .tl__card {
+    border-left-color: var(--wing-business);
+  }
+  
+  .tl__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .tl__venue {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  
+  .tl__title {
+    font-size: var(--text-xl);
+  }
+  
+  .tl__desc {
+    margin-top: var(--space-xs);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  
+  @media (min-width: 40rem) {
+    .sched-controls {
+      grid-template-columns: 1fr 16rem;
+      align-items: end;
+    }
+  
+    .tl::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6.75rem;
+      width: 2px;
+      background: var(--color-border);
+      transform: translateX(-50%);
+    }
+  
+    .tl__item {
+      grid-template-columns: 6rem 1fr;
+      gap: var(--space-lg);
+    }
+  
+    .tl__item::before {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      left: 6.75rem;
+      z-index: 1;
+      width: 0.8rem;
+      height: 0.8rem;
+      background: var(--color-bg);
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+  
+    .tl__time {
+      padding-top: 1.25rem;
+      text-align: right;
+    }
+  }

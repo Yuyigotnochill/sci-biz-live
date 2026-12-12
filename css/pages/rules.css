@@ -1,0 +1,194 @@
+/*
+  What this controls: layout of the Rules page (side menu, open/close rule blocks, study guide lists).
+  Edit this when: you want to change rule block styling or the guide list layout.
+*/
+
+.rules-layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  
+  .rules-toc__title {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .rules-toc ul {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+  }
+  
+  .rules-toc a {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    border-radius: var(--radius-sm);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+  }
+  
+  .rules-toc a:hover,
+  .rules-toc a:focus-visible {
+    color: var(--color-text);
+    background: rgb(255 255 255 / 0.05);
+  }
+  
+  .rules-notice {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--wing-business);
+    background: rgb(232 197 71 / 0.06);
+    border: 1px solid var(--wing-business);
+    border-radius: var(--radius-md);
+  }
+  
+  .rules-list {
+    display: grid;
+    gap: var(--space-md);
+  }
+  
+  .rule-block,
+  #guides {
+    scroll-margin-top: calc(var(--nav-height) + var(--space-lg));
+  }
+  
+  .rule-block {
+    background: linear-gradient(160deg, var(--color-surface), var(--color-bg-elevated));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--duration-med) var(--ease-out);
+  }
+  
+  .rule-block[open] {
+    border-color: var(--color-accent);
+  }
+  
+  .rule-block__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    list-style: none;
+    cursor: pointer;
+  }
+  
+  .rule-block__summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  .rule-block__summary::after {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-left: auto;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    transform: rotate(45deg);
+    transition: transform var(--duration-med) var(--ease-out);
+  }
+  
+  .rule-block[open] .rule-block__summary::after {
+    transform: rotate(-135deg);
+  }
+  
+  .rule-block__summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-lg);
+  }
+  
+  .rule-block__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+  
+  .rule-block__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+  
+  .rule-block__body {
+    padding: 0 var(--space-lg) var(--space-lg);
+  }
+  
+  .rule-block__intro {
+    margin-bottom: var(--space-md);
+    color: var(--color-muted);
+  }
+  
+  .rule-block__rules {
+    display: grid;
+    gap: var(--space-sm);
+    padding-left: 1.4rem;
+    line-height: var(--leading-body);
+  }
+  
+  .rule-block__rules li::marker {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+  }
+  
+  .guide-groups {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  
+  .guide-group__title {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-xl);
+  }
+  
+  .guide-list {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+  }
+  
+  .guide + .guide {
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .guide__name {
+    font-size: var(--text-sm);
+  }
+  
+  .guide__btn {
+    padding: 0.35rem 0.9rem;
+    font-size: var(--text-xs);
+  }
+  
+  @media (min-width: 62rem) {
+    .rules-layout {
+      grid-template-columns: 16rem 1fr;
+      align-items: start;
+      gap: var(--space-2xl);
+    }
+  
+    .rules-toc {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-lg));
+    }
+  
+    .guide-groups {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }

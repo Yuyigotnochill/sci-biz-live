@@ -1,0 +1,72 @@
+/*
+  What this controls: BUSINESS zone palette — navy/charcoal, gold + emerald, corporate luxury.
+  Apply with data-theme="business" on <html>.
+  Edit this when: you want to recolor the business pages (gold, emerald, navy, serif display font).
+*/
+
+[data-theme="business"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #0b1018;
+  --color-bg-elevated: #121a26;
+  --color-surface: #182433;
+  --color-text: #f4efe4;
+  --color-muted: #a39880;
+  --color-border: rgb(201 162 39 / 0.18);
+
+  --color-accent: #c9a227;
+  --color-accent-2: #1f8a5b;
+  --color-gold: #e8c547;
+  --color-emerald: #2aa876;
+  --color-navy: #0a1628;
+  --color-focus: #e8c547;
+  --color-glow: rgb(201 162 39 / 0.28);
+
+  --color-danger: #e85d4c;
+  --color-success: #2aa876;
+
+  --navbar-bg: rgb(11 16 24 / 0.86);
+  --footer-bg: #080c12;
+  --gradient-hero: radial-gradient(900px 400px at 80% 0%, rgb(31 138 91 / 0.16), transparent 55%),
+    radial-gradient(700px 380px at 10% 10%, rgb(201 162 39 / 0.14), transparent 50%),
+    linear-gradient(180deg, #0b1018 0%, #0a1628 100%);
+
+  --leading-tight: 1.05;
+  --tracking-tight: -0.01em;
+
+  color-scheme: dark;
+}
+
+[data-theme="business"] body {
+  background: var(--color-bg);
+  background-image: var(--gradient-hero);
+  background-attachment: fixed;
+}
+
+[data-theme="business"] h1,
+[data-theme="business"] h2,
+[data-theme="business"] .wordmark {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="business"] .eyebrow {
+  color: var(--color-gold);
+}
+
+[data-theme="business"] .nav__cta {
+  background: linear-gradient(180deg, var(--color-gold), var(--color-accent));
+  color: #1a1406;
+  box-shadow: 0 8px 28px rgb(201 162 39 / 0.22);
+}
+
+[data-theme="business"] .footer {
+  border-top: 1px solid rgb(201 162 39 / 0.2);
+}
+
+[data-theme="business"] ::selection {
+  background: var(--color-accent);
+  color: #1a1406;
+}

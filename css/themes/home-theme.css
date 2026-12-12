@@ -1,0 +1,56 @@
+/*
+  What this controls: HOME zone palette, type pairing, and glow language (cyan + gold on near-black).
+  Apply with data-theme="home" on <html>.
+  Edit this when: you want to recolor the homepage (background, cyan science glow, gold business glow).
+*/
+
+[data-theme="home"] {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #07080a;
+  --color-bg-elevated: #0e1014;
+  --color-surface: #14171d;
+  --color-text: #eef2f6;
+  --color-muted: #8b95a5;
+  --color-border: rgb(255 255 255 / 0.08);
+
+  --color-science: #00e5ff;
+  --color-business: #d4af37;
+  --color-accent: var(--color-science);
+  --color-accent-2: var(--color-business);
+  --color-focus: #7cf4ff;
+  --color-glow: rgb(0 229 255 / 0.28);
+  --color-glow-gold: rgb(212 175 55 / 0.32);
+
+  --color-danger: #ff5c7a;
+  --color-success: #3ee0a2;
+
+  --navbar-bg: rgb(7 8 10 / 0.78);
+  --footer-bg: #050608;
+  --gradient-hero: radial-gradient(1200px 500px at 12% 20%, rgb(0 229 255 / 0.16), transparent 55%),
+    radial-gradient(900px 480px at 88% 18%, rgb(212 175 55 / 0.14), transparent 50%),
+    linear-gradient(180deg, #07080a 0%, #0a0c10 100%);
+
+  color-scheme: dark;
+}
+
+[data-theme="home"] body {
+  background: var(--color-bg);
+  background-image: var(--gradient-hero);
+  background-attachment: fixed;
+}
+
+[data-theme="home"] .eyebrow {
+  color: var(--color-science);
+}
+
+[data-theme="home"] .nav__cta {
+  background: linear-gradient(135deg, var(--color-science), #6aa8ff 48%, var(--color-business));
+  color: #07080a;
+}
+
+[data-theme="home"] .footer {
+  border-top: 1px solid rgb(0 229 255 / 0.12);
+}

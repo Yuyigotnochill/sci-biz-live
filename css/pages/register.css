@@ -1,0 +1,250 @@
+/*
+  What this controls: layout and look of the Register page (intro column, form card, success screen).
+  Edit this when: you want to change the page layout, spacing or the success animation.
+  Colors come from the theme, so the page recolors itself for Science, Business or Home.
+*/
+
+.register-page [hidden] {
+    display: none !important;
+  }
+  
+  .register-page {
+    background-color: var(--color-bg);
+  }
+  
+  .reg-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .reg-bg__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.6;
+    mask-image: radial-gradient(ellipse at 50% 15%, #000 0%, transparent 70%);
+  }
+  
+  .reg-bg__glow {
+    position: absolute;
+    top: -30vmax;
+    left: 50%;
+    width: 80vmax;
+    height: 80vmax;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--color-glow), transparent 60%);
+    opacity: 0.3;
+  }
+  
+  .register-page .site-main,
+  .register-page [data-footer] {
+    position: relative;
+    z-index: var(--z-base);
+  }
+  
+  .reg {
+    padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-4xl);
+  }
+  
+  .reg__grid {
+    display: grid;
+    gap: var(--space-2xl);
+    grid-template-columns: 1fr;
+  }
+  
+  @media (min-width: 62rem) {
+    .reg__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: start;
+      gap: var(--space-3xl);
+    }
+  
+    .reg__intro {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-xl));
+    }
+  }
+  
+  .reg__title {
+    margin: var(--space-sm) 0 var(--space-md);
+    font-size: var(--text-5xl);
+    line-height: var(--leading-tight);
+    background: linear-gradient(110deg, var(--color-text) 30%, var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .reg__steps {
+    display: grid;
+    gap: var(--space-md);
+    margin: var(--space-xl) 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .reg__steps li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    color: var(--color-muted);
+  }
+  
+  .reg__step-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+  
+  .reg__contact {
+    color: var(--color-muted);
+  }
+  
+  .reg__contact a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  
+  .reg-card {
+    position: relative;
+    padding: var(--space-xl);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--color-surface), var(--color-bg-elevated));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft), 0 0 60px var(--color-glow);
+  }
+  
+  .reg-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  }
+  
+  .form__submit {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  /* Success screen */
+  .reg-success {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  
+  .check {
+    color: var(--color-success);
+    filter: drop-shadow(0 0 18px var(--color-glow));
+  }
+  
+  .check__circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: check-draw 0.7s var(--ease-out) forwards;
+  }
+  
+  .check__tick {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: check-draw 0.45s 0.5s var(--ease-out) forwards;
+  }
+  
+  .reg-success__title {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-tight);
+  }
+  
+  .reg-success__title:focus {
+    outline: none;
+  }
+  
+  .reg-success__text {
+    max-width: 28rem;
+    color: var(--color-muted);
+  }
+  
+  .reg-success__summary {
+    display: grid;
+    gap: var(--space-xs);
+    width: 100%;
+    margin: var(--space-sm) 0;
+    padding: var(--space-md);
+    text-align: left;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  
+  .reg-success__summary div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+  }
+  
+  .reg-success__summary div + div {
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .reg-success__summary dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .reg-success__summary dd {
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  
+  .reg-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+  
+  @keyframes check-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  @media (max-width: 40rem) {
+    .reg {
+      padding-top: calc(var(--nav-height) + var(--space-xl));
+    }
+  
+    .reg-card {
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+    }
+  
+    .reg-success__actions .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .check__circle,
+    .check__tick {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }

@@ -1,0 +1,82 @@
+/*
+  What this controls: FAQ accordion (keyboard + ARIA). Markup is filled from faq.js.
+  Edit this when: you want a different accordion look. Change questions in /js/data/faq.js.
+*/
+
+.accordion {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.accordion__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  overflow: hidden;
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  padding: 1.1rem 1.15rem;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.accordion__trigger:hover {
+  background: rgb(255 255 255 / 0.03);
+}
+
+.accordion__icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  position: relative;
+}
+
+.accordion__icon::before,
+.accordion__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: translate(-50%, -50%);
+  transition: transform var(--duration-med) var(--ease-out), opacity var(--duration-fast);
+}
+
+.accordion__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordion__trigger[aria-expanded="true"] .accordion__icon::after {
+  opacity: 0;
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out);
+}
+
+.accordion__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel-inner {
+  overflow: hidden;
+}
+
+.accordion__panel p {
+  padding: 0 1.15rem 1.15rem;
+  color: var(--color-muted);
+  max-width: 48rem;
+}

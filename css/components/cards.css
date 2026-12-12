@@ -1,0 +1,165 @@
+/*
+  What this controls: category cards and the card grid (shared by Science and Business pages).
+  Edit this when: you want cards bigger/smaller, a different hover effect, or different spacing.
+*/
+
+.cat-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  
+  .cat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    width: 100%;
+    padding: var(--space-lg);
+    overflow: hidden;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    background: linear-gradient(160deg, var(--color-surface), var(--color-bg-elevated));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    animation: cat-card-in var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+    transition:
+      transform var(--duration-med) var(--ease-out),
+      border-color var(--duration-med) var(--ease-out),
+      box-shadow var(--duration-med) var(--ease-out);
+  }
+  
+  .cat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--color-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--duration-med) var(--ease-out);
+    pointer-events: none;
+  }
+  
+  .cat-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .cat-card:hover,
+  .cat-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-soft), 0 0 32px var(--color-glow);
+  }
+  
+  .cat-card:hover::before,
+  .cat-card:focus-visible::before {
+    opacity: 0.35;
+  }
+  
+  .cat-card:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  
+  .cat-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  
+  .cat-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-accent);
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  
+  .cat-card__badge {
+    padding: 0.25rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-accent-2);
+    border: 1px solid var(--color-accent-2);
+    border-radius: var(--radius-pill);
+  }
+  
+  .cat-card__name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+  
+  .cat-card__desc {
+    display: block;
+    flex: 1;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  
+  .cat-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  
+  .cat-card__tag {
+    padding: 0.2rem 0.6rem;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+  
+  .cat-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .cat-card__more {
+    color: var(--color-accent);
+    transition: transform var(--duration-med) var(--ease-out);
+  }
+  
+  .cat-card:hover .cat-card__more {
+    transform: translateX(4px);
+  }
+  
+  @keyframes cat-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .cat-card {
+      animation: none;
+    }
+    .cat-card:hover,
+    .cat-card:focus-visible {
+      transform: none;
+    }
+  }

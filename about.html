@@ -1,0 +1,114 @@
+<!--
+  What this controls: the About page (story, mission & vision, why science + business, host school).
+  Edit this when: you change the page layout. The words live in /js/data/about.js and /js/data/event-config.js.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — SCI-BIZ</title>
+    <meta
+      name="description"
+      content="About SCI-BIZ, the inter-school Science &amp; Business competition at Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:title" content="About SCI-BIZ" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/home-theme.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/pages/inner.css" />
+    <link rel="stylesheet" href="css/pages/about.css" />
+  </head>
+  <body class="inner-page about-page">
+    <div class="inner-bg" aria-hidden="true"><div class="inner-bg__grid"></div></div>
+
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow" data-hero-eyebrow>About SCI-BIZ</p>
+          <h1 id="page-title" class="page-hero__title" data-hero-title>About SCI-BIZ</h1>
+          <p class="lede page-hero__lede" data-hero-lede></p>
+          <div class="page-actions">
+            <a class="btn btn--fill" href="register.html">Register</a>
+            <a class="btn btn--ghost" href="index.html#choose">Pick a wing</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="story-title">
+        <div class="container about-story">
+          <div class="panel about-story__text">
+            <h2 id="story-title" data-story-title>The story</h2>
+            <div data-story-body></div>
+          </div>
+          <aside class="panel" aria-label="Event at a glance">
+            <h2 class="about-facts__title">At a glance</h2>
+            <dl class="about-facts__list" data-facts></dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Mission and vision">
+        <div class="container about-duo">
+          <article class="panel panel--science" data-mission></article>
+          <article class="panel panel--business" data-vision></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="why-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">The idea</p>
+            <h2 id="why-title" data-why-title>Why science and business together?</h2>
+          </div>
+          <div class="about-why" data-why></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="school-title">
+        <div class="container">
+          <div class="panel about-school">
+            <div>
+              <p class="eyebrow">Our host</p>
+              <h2 id="school-title" data-school-title></h2>
+              <p class="lede" data-school-text></p>
+            </div>
+            <dl class="about-facts__list" data-school-facts></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Register">
+        <div class="container">
+          <div class="cta-band">
+            <h2>Ready to compete?</h2>
+            <a class="btn btn--fill" href="register.html">Register now</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/about.js"></script>
+  </body>
+</html>

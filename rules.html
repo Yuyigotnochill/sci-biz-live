@@ -1,0 +1,85 @@
+<!--
+  What this controls: the Rules page (code of conduct, general rules, and the category study guides list).
+  Edit this when: you change the page layout. The rules live in /js/data/rules.js.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rules — SCI-BIZ</title>
+    <meta
+      name="description"
+      content="Code of conduct, general rules and category study guides for SCI-BIZ at Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:title" content="SCI-BIZ Rules" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/home-theme.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/pages/inner.css" />
+    <link rel="stylesheet" href="css/pages/rules.css" />
+  </head>
+  <body class="inner-page rules-page">
+    <div class="inner-bg" aria-hidden="true"><div class="inner-bg__grid"></div></div>
+
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Fair play</p>
+          <h1 id="page-title" class="page-hero__title">Rules of the game.</h1>
+          <p class="lede page-hero__lede">
+            Read these before you register. Every delegate, team and judge plays by the same rules.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Rules">
+        <div class="container rules-layout">
+          <nav class="panel rules-toc" aria-label="Rules sections">
+            <p class="rules-toc__title">On this page</p>
+            <ul data-rules-toc></ul>
+          </nav>
+
+          <div>
+            <p class="rules-notice" data-rules-notice hidden></p>
+            <div class="rules-list" data-rules></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guides" class="section" aria-labelledby="guides-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Preparation</p>
+            <h2 id="guides-title">Category study guides</h2>
+            <p class="lede">Each category gets its own guide with the full rules, format and marking scheme.</p>
+          </div>
+          <div class="guide-groups" data-guides></div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/rules.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+/*
+  What this controls: the animated business background (moving candlestick chart, gold glow, vignette).
+  Edit this when: you want the chart brighter, dimmer, or the glow stronger.
+*/
+
+.business-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .business-bg canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+  }
+  
+  .business-bg__glow {
+    position: absolute;
+    top: -25vmax;
+    right: -15vmax;
+    width: 65vmax;
+    height: 65vmax;
+    background: radial-gradient(circle, var(--color-glow), transparent 60%);
+    opacity: 0.35;
+    animation: biz-breathe 10s var(--ease-in-out) infinite;
+  }
+  
+  .business-bg__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.6) 100%);
+  }
+  
+  .business-page .site-main,
+  .business-page [data-footer] {
+    position: relative;
+    z-index: var(--z-base);
+  }
+  
+  @keyframes biz-breathe {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .business-bg__glow {
+      animation: none;
+    }
+  }

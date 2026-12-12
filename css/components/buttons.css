@@ -1,0 +1,56 @@
+/*
+  What this controls: shared button / CTA styles (pill, ghost, wing-tinted).
+  Edit this when: you want different button padding, radius, or hover treatment site-wide.
+*/
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--fill {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  border-color: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.btn--science {
+  background: var(--color-science, var(--color-accent));
+  color: #041016;
+  box-shadow: 0 0 24px rgb(0 229 255 / 0.22);
+}
+
+.btn--business {
+  background: var(--color-business, var(--color-accent-2));
+  color: #141008;
+  box-shadow: 0 0 24px rgb(212 175 55 / 0.22);
+}

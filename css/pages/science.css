@@ -1,0 +1,72 @@
+/*
+  What this controls: layout of the Science page only (hero, facts strip, bottom link).
+  Edit this when: you want to change the Science hero size, title style or spacing.
+*/
+
+.sci-hero {
+    padding: calc(var(--nav-height) + var(--space-4xl)) 0 var(--space-3xl);
+  }
+  
+  .sci-hero__title {
+    max-width: 14ch;
+    margin: var(--space-sm) 0 var(--space-md);
+    font-size: var(--text-5xl);
+    line-height: var(--leading-tight);
+    background: linear-gradient(110deg, var(--color-text) 20%, var(--color-accent) 60%, var(--color-accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px var(--color-glow));
+  }
+  
+  .sci-hero__lede {
+    max-width: 38rem;
+  }
+  
+  .sci-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0 var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+  
+  .sci-hero__facts li {
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+  
+  .sci-hero__facts strong {
+    margin-right: var(--space-2xs);
+    color: var(--color-accent);
+  }
+  
+  .sci-hero .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  
+  .sci-switch {
+    margin-top: var(--space-3xl);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  
+  .sci-switch a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  
+  @media (max-width: 40rem) {
+    .sci-hero {
+      padding-top: calc(var(--nav-height) + var(--space-2xl));
+    }
+  }

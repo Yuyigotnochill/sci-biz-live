@@ -1,0 +1,122 @@
+<!--
+  What this controls: SCI-BIZ Business page (hero, ticker strip, search, filters, 14 category cards, detail modal).
+  Edit this when: you change page layout or section order. Category content lives in /js/data/business-categories.js.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="business">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Business — SCI-BIZ</title>
+    <meta
+      name="description"
+      content="Explore the 14 Business categories at SCI-BIZ, hosted by Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:title" content="SCI-BIZ — Business Wing" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b1018" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/business-theme.css" />
+    <link rel="stylesheet" href="css/backgrounds/business-bg.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/ticker.css" />
+    <link rel="stylesheet" href="css/components/filters.css" />
+    <link rel="stylesheet" href="css/components/cards.css" />
+    <link rel="stylesheet" href="css/components/modal.css" />
+    <link rel="stylesheet" href="css/pages/business.css" />
+  </head>
+  <body class="business-page">
+    <div class="business-bg" aria-hidden="true">
+      <canvas data-chart></canvas>
+      <div class="business-bg__glow"></div>
+      <div class="business-bg__vignette"></div>
+    </div>
+
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="biz-hero" aria-labelledby="biz-title">
+        <div class="container">
+          <p class="eyebrow">Business wing</p>
+          <h1 id="biz-title" class="biz-hero__title">Fourteen rooms. One bottom line.</h1>
+          <p class="lede biz-hero__lede">
+            Pitches, markets, law and race-day strategy. Choose the floors your team can win, then lock them in at
+            registration.
+          </p>
+          <ul class="biz-hero__facts">
+            <li><strong data-fact="total">14</strong> categories</li>
+            <li><strong data-fact="areas">4</strong> focus areas</li>
+            <li><strong>2</strong> days</li>
+          </ul>
+          <div class="hero__actions">
+            <a class="btn btn--fill" href="#categories">Explore categories</a>
+            <a class="btn btn--ghost" href="register.html?wing=business">Register</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" data-ticker-track></div>
+      </div>
+
+      <section id="categories" class="section" aria-labelledby="cats-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Categories</p>
+            <h2 id="cats-title">Choose your arena.</h2>
+          </div>
+
+          <div class="filters">
+            <div class="filters__search">
+              <svg class="filters__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <label class="filters__label" for="category-search">Search categories</label>
+              <input
+                id="category-search"
+                class="filters__input"
+                type="search"
+                placeholder="Search by name or topic…"
+                autocomplete="off"
+                data-search
+              />
+            </div>
+            <div class="filters__chips" role="group" aria-label="Filter categories" data-filter-chips></div>
+            <p class="filters__count" aria-live="polite" data-results-count></p>
+          </div>
+
+          <div class="cat-grid" data-category-grid></div>
+
+          <div class="cat-empty" data-empty hidden>
+            <p class="cat-empty__title">No categories match that search.</p>
+            <p>Try a different word, or clear the filter.</p>
+          </div>
+
+          <p class="biz-switch">
+            Looking for the other wing? <a href="science.html">Enter the Science lab →</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/business.js"></script>
+  </body>
+</html>

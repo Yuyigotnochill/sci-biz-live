@@ -1,0 +1,71 @@
+/*
+  What this controls: layout of the Business page only (hero, facts strip, bottom link).
+  Edit this when: you want to change the Business hero size, title style or spacing.
+*/
+
+.biz-hero {
+    padding: calc(var(--nav-height) + var(--space-4xl)) 0 var(--space-3xl);
+  }
+  
+  .biz-hero__title {
+    max-width: 16ch;
+    margin: var(--space-sm) 0 var(--space-md);
+    font-size: var(--text-5xl);
+    line-height: var(--leading-tight);
+    background: linear-gradient(110deg, var(--color-text) 15%, var(--color-gold) 55%, var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .biz-hero__lede {
+    max-width: 38rem;
+  }
+  
+  .biz-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0 var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+  
+  .biz-hero__facts li {
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+  
+  .biz-hero__facts strong {
+    margin-right: var(--space-2xs);
+    color: var(--color-gold);
+  }
+  
+  .biz-hero .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  
+  .biz-switch {
+    margin-top: var(--space-3xl);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  
+  .biz-switch a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  
+  @media (max-width: 40rem) {
+    .biz-hero {
+      padding-top: calc(var(--nav-height) + var(--space-2xl));
+    }
+  }

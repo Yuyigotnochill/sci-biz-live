@@ -1,0 +1,213 @@
+<!--
+  What this controls: SCI-BIZ home page (hero, wing choice, about, stats, highlights, FAQ).
+  Edit this when: you change home section order. Copy is filled from /js/data/ — prefer editing those files.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCI-BIZ — Inter-school Science &amp; Business Competition</title>
+    <meta
+      name="description"
+      content="SCI-BIZ is Lahore Grammar School Gujranwala’s inter-school Science &amp; Business competition. 14–15 March 2027. Pick a wing. Register."
+    />
+    <meta property="og:title" content="SCI-BIZ — Science &amp; Business Competition" />
+    <meta
+      property="og:description"
+      content="Where equations meet enterprise. Hosted by Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/home-theme.css" />
+    <link rel="stylesheet" href="css/backgrounds/home-bg.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/countdown.css" />
+    <link rel="stylesheet" href="css/components/accordion.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body>
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="home-bg" aria-hidden="true">
+          <div class="home-bg__orb home-bg__orb--science"></div>
+          <div class="home-bg__orb home-bg__orb--business"></div>
+          <div class="home-bg__grid"></div>
+          <div class="home-bg__grain"></div>
+        </div>
+        <div class="container hero__inner">
+          <p class="eyebrow">Inter-school competition</p>
+          <h1 id="hero-title" class="hero__wordmark wordmark" data-wordmark>SCI-BIZ</h1>
+          <p class="hero__tagline" data-tagline>Where equations meet enterprise.</p>
+          <p class="hero__meta">
+            <span data-date-label>14–15 March 2027</span>
+            <span data-host>Lahore Grammar School, Gujranwala</span>
+          </p>
+          <div
+            class="countdown"
+            data-countdown
+            role="timer"
+            aria-live="polite"
+            aria-label="Time remaining until SCI-BIZ"
+          >
+            <div class="countdown__cell">
+              <span class="countdown__value" data-unit="days">0</span>
+              <span class="countdown__label">Days</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__value" data-unit="hours">00</span>
+              <span class="countdown__label">Hours</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__value" data-unit="minutes">00</span>
+              <span class="countdown__label">Minutes</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__value" data-unit="seconds">00</span>
+              <span class="countdown__label">Seconds</span>
+            </div>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--fill" href="#choose">Choose a wing</a>
+            <a class="btn btn--ghost" href="register.html">Register</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="choose" class="split" aria-label="Choose Science or Business">
+        <a
+          class="split__panel split__panel--science"
+          href="science.html"
+          data-transition
+        >
+          <p class="split__kicker">Fourteen categories</p>
+          <h2 class="split__title">Science &amp; Tech</h2>
+          <p class="split__copy">
+            Labs, logic, orbit and code. Cyan grid, compulsory Robinson and Fibonacci, and a neural-canvas world.
+          </p>
+          <p class="split__cta">Enter the wing →</p>
+        </a>
+        <a
+          class="split__panel split__panel--business"
+          href="business.html"
+          data-transition
+        >
+          <p class="split__kicker">Fourteen categories</p>
+          <h2 class="split__title">Business</h2>
+          <p class="split__copy">
+            Pitches, markets, law and race-day strategy. Gold and emerald luxury — a different brand on purpose.
+          </p>
+          <p class="split__cta">Enter the floor →</p>
+        </a>
+      </section>
+
+      <section class="section reveal" aria-labelledby="about-title">
+        <div class="container about__grid">
+          <div>
+            <div class="section-head">
+              <p class="eyebrow" data-about-eyebrow>About the flagship</p>
+              <h2 id="about-title" data-about-title>One weekend. Two worlds. Zero half-measures.</h2>
+            </div>
+            <p class="lede" data-about-body>
+              SCI-BIZ is Lahore Grammar School Gujranwala’s inter-school Science &amp; Business competition — labs,
+              logic, pitches and markets under one roof. Delegates pick a wing, lock categories, and spend two days
+              proving they can think like a scientist and move like a founder.
+            </p>
+          </div>
+          <aside class="about__aside" data-about-aside>
+            Hosted on campus in Gujranwala, Pakistan. Science &amp; Tech and Business each run 14 original categories,
+            with compulsory science events called out on their cards.
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--tight reveal" aria-labelledby="stats-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <p class="eyebrow">By the numbers</p>
+            <h2 id="stats-title">Built to feel like a national.</h2>
+          </div>
+          <div class="stats" data-stats>
+            <article class="stat">
+              <p class="stat__value" data-stat="categories">28</p>
+              <p class="stat__label">Categories</p>
+            </article>
+            <article class="stat">
+              <p class="stat__value" data-stat="days">2</p>
+              <p class="stat__label">Days</p>
+            </article>
+            <article class="stat">
+              <p class="stat__value" data-stat="awards">30</p>
+              <p class="stat__label">Awards</p>
+            </article>
+            <article class="stat">
+              <p class="stat__value" data-stat="delegates">400</p>
+              <p class="stat__label">Delegates</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">Pick a wing. Lock a category. Show up.</h2>
+          </div>
+          <div class="steps" data-how-it-works></div>
+        </div>
+      </section>
+
+      <section class="section reveal" aria-labelledby="highlights-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Highlights</p>
+            <h2 id="highlights-title">Moments we will keep adding.</h2>
+            <p class="lede">Placeholder cards from the portfolio data file until real photos and winners land.</p>
+          </div>
+          <div class="carousel" data-carousel tabindex="0" aria-roledescription="carousel">
+            <div class="carousel__viewport">
+              <div class="carousel__track" data-carousel-track></div>
+            </div>
+            <div class="carousel__controls">
+              <div class="carousel__dots" data-carousel-dots></div>
+              <div class="carousel__nav">
+                <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous highlight">
+                  ←
+                </button>
+                <button class="carousel__btn" type="button" data-carousel-next aria-label="Next highlight">
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions coordinators actually ask.</h2>
+          </div>
+          <div class="accordion" data-faq></div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/home.js"></script>
+  </body>
+</html>

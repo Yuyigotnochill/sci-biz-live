@@ -1,0 +1,108 @@
+/*
+  What this controls: layout of the About page only (story + facts, mission/vision, "why" cards, school panel).
+  Edit this when: you want to change About spacing, columns or card layout.
+*/
+
+.about-story,
+.about-duo,
+.about-school {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.about-story__text h2 {
+  margin-bottom: var(--space-md);
+  font-size: var(--text-3xl);
+}
+
+.about-story__text p {
+  margin-bottom: var(--space-md);
+  line-height: var(--leading-body);
+  color: var(--color-muted);
+}
+
+.about-story__text p:first-child {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.about-facts__title {
+  margin-bottom: var(--space-md);
+  font-size: var(--text-xl);
+}
+
+.about-facts__list div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.about-facts__list div + div {
+  border-top: 1px solid var(--color-border);
+}
+
+.about-facts__list dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.about-facts__list dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.about-duo h2 {
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-2xl);
+}
+
+.about-duo p {
+  line-height: var(--leading-body);
+  color: var(--color-muted);
+}
+
+.about-why {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.why-card h3 {
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: var(--text-xl);
+}
+
+.why-card p {
+  line-height: var(--leading-body);
+  color: var(--color-muted);
+}
+
+.about-school h2 {
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: var(--text-3xl);
+}
+
+@media (min-width: 48rem) {
+  .about-duo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 62rem) {
+  .about-story {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+
+  .about-school {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+}

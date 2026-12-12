@@ -1,0 +1,196 @@
+<!--
+  What this controls: the Register page (form + success screen).
+  Edit this when: you change the form layout or wording. Field rules live in /js/components/form-validation.js.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — SCI-BIZ</title>
+    <meta
+      name="description"
+      content="Register for SCI-BIZ, the inter-school Science &amp; Business competition at Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:title" content="Register for SCI-BIZ" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <!-- Sets the Science/Business look instantly from ?wing= in the link, before the page paints. -->
+    <script src="js/core/theme-from-url.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Exo+2:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/home-theme.css" />
+    <link rel="stylesheet" href="css/themes/science-theme.css" />
+    <link rel="stylesheet" href="css/themes/business-theme.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/form.css" />
+    <link rel="stylesheet" href="css/pages/register.css" />
+  </head>
+  <body class="register-page">
+    <div class="reg-bg" aria-hidden="true">
+      <div class="reg-bg__grid"></div>
+      <div class="reg-bg__glow"></div>
+    </div>
+
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="reg" aria-labelledby="reg-title">
+        <div class="container reg__grid">
+          <div class="reg__intro">
+            <p class="eyebrow">Registration</p>
+            <h1 id="reg-title" class="reg__title">Claim your seat.</h1>
+            <p class="lede">
+              One short form per category. Pick your challenge, tell us who you are, and you're on the list.
+            </p>
+
+            <ol class="reg__steps">
+              <li>
+                <span class="reg__step-num">01</span>
+                <span>Fill in the form. It takes under a minute.</span>
+              </li>
+              <li>
+                <span class="reg__step-num">02</span>
+                <span>Keep your reference ID from the confirmation screen.</span>
+              </li>
+              <li>
+                <span class="reg__step-num">03</span>
+                <span>Want more than one category? Register again for each one.</span>
+              </li>
+            </ol>
+
+            <p class="reg__contact">
+              Questions? <a data-contact-email href="#">Email the team</a>
+            </p>
+          </div>
+
+          <div class="reg-card">
+            <form class="form" data-form novalidate>
+              <p class="form__alert" data-form-alert role="alert" hidden></p>
+
+              <div class="field">
+                <label class="field__label" for="reg-name">Full name <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <input
+                    id="reg-name"
+                    class="input"
+                    type="text"
+                    name="name"
+                    placeholder="e.g. Ayesha Khan"
+                    autocomplete="name"
+                    maxlength="60"
+                    aria-describedby="err-name"
+                    required
+                  />
+                </div>
+                <p class="field__error" id="err-name"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="reg-institution">Institution <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <input
+                    id="reg-institution"
+                    class="input"
+                    type="text"
+                    name="institution"
+                    placeholder="e.g. Your school or college name"
+                    autocomplete="organization"
+                    maxlength="80"
+                    aria-describedby="err-institution"
+                    required
+                  />
+                </div>
+                <p class="field__error" id="err-institution"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="reg-category">Category <span aria-hidden="true">*</span></label>
+                <div class="field__control field__control--select">
+                  <select
+                    id="reg-category"
+                    class="input"
+                    name="category"
+                    aria-describedby="hint-category err-category"
+                    required
+                  ></select>
+                </div>
+                <p class="field__hint" id="hint-category" data-category-hint></p>
+                <p class="field__error" id="err-category"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="reg-phone">Phone number <span aria-hidden="true">*</span></label>
+                <div class="field__control">
+                  <input
+                    id="reg-phone"
+                    class="input"
+                    type="tel"
+                    name="phone"
+                    inputmode="tel"
+                    placeholder="03XX-XXXXXXX"
+                    autocomplete="tel"
+                    maxlength="20"
+                    aria-describedby="err-phone"
+                    required
+                  />
+                </div>
+                <p class="field__error" id="err-phone"></p>
+              </div>
+
+              <!-- Spam trap: real people never see or fill this. -->
+              <div class="hp" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" data-honeypot /></label>
+              </div>
+
+              <button type="submit" class="btn btn--fill form__submit" data-submit>
+                <span class="btn__label">Register now</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+
+              <p class="form__note">We only use these details to contact you about SCI-BIZ.</p>
+            </form>
+
+            <div class="reg-success" data-success hidden>
+              <svg class="check" viewBox="0 0 52 52" width="84" height="84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle class="check__circle" cx="26" cy="26" r="25"></circle>
+                <path class="check__tick" d="M15 27l8 8 15-16"></path>
+              </svg>
+              <h2 class="reg-success__title" data-success-title tabindex="-1">You're registered!</h2>
+              <p class="reg-success__text">
+                Save your reference ID. The organisers may ask for it at check-in.
+              </p>
+              <dl class="reg-success__summary" data-summary></dl>
+              <p class="form__alert form__alert--warn" data-demo-note hidden>
+                Demo mode: the registration endpoint isn't set up yet, so this was not saved anywhere.
+              </p>
+              <div class="reg-success__actions">
+                <button type="button" class="btn btn--fill" data-register-another>Register for another category</button>
+                <a class="btn btn--ghost" href="index.html">Back to home</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/register.js"></script>
+  </body>
+</html>

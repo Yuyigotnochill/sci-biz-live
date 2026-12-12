@@ -1,0 +1,130 @@
+/*
+  What this controls: layout of the Contact page (info cards, map box, message form card, success state).
+  Edit this when: you want to change the page layout, map shape or card spacing.
+*/
+
+.contact-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  
+  .contact-side {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  
+  .contact-info {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  
+  .contact-item {
+    padding: var(--space-lg);
+  }
+  
+  .contact-item__label {
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .contact-item__value {
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-item__value a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  
+  .contact-map {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  
+  .contact-map__empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--color-muted);
+  }
+  
+  .contact-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--wing-science), var(--wing-business));
+  }
+  
+  textarea.input {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  
+  .contact-submit {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .contact-success {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  
+  .contact-success__tick {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 2rem;
+    color: var(--color-success);
+    border: 2px solid var(--color-success);
+    border-radius: 50%;
+    box-shadow: 0 0 24px var(--color-glow);
+  }
+  
+  .contact-success__title {
+    font-size: var(--text-3xl);
+  }
+  
+  .contact-success__title:focus {
+    outline: none;
+  }
+  
+  .contact-success__text {
+    max-width: 26rem;
+    color: var(--color-muted);
+  }
+  
+  @media (min-width: 62rem) {
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: start;
+      gap: var(--space-2xl);
+    }
+  }

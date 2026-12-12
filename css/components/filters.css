@@ -1,0 +1,111 @@
+/*
+  What this controls: the search bar, filter chips and results counter above the category grid.
+  Edit this when: you want to restyle search or filter buttons (works on both Science and Business pages).
+*/
+
+.filters {
+    display: grid;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .filters__search {
+    position: relative;
+  }
+  
+  .filters__icon {
+    position: absolute;
+    top: 50%;
+    left: var(--space-md);
+    transform: translateY(-50%);
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+  
+  .filters__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  
+  .filters__input {
+    width: 100%;
+    padding: 0.95rem 1.25rem 0.95rem 3rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    transition: border-color var(--duration-med) var(--ease-out), box-shadow var(--duration-med) var(--ease-out);
+  }
+  
+  .filters__input::placeholder {
+    color: var(--color-muted);
+  }
+  
+  .filters__input:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-glow);
+  }
+  
+  .filters__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  
+  .chip {
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .chip:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+  
+  .chip:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  
+  .chip[aria-pressed="true"] {
+    color: var(--color-bg);
+    font-weight: 600;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 20px var(--color-glow);
+  }
+  
+  .filters__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-muted);
+    text-transform: uppercase;
+  }
+  
+  .cat-empty {
+    padding: var(--space-3xl) var(--space-lg);
+    text-align: center;
+    color: var(--color-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  
+  .cat-empty__title {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-xl);
+    color: var(--color-text);
+  }

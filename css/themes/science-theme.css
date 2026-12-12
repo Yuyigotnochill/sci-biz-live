@@ -1,0 +1,69 @@
+/*
+  What this controls: SCIENCE & TECH zone palette — electric cyan, neon grid, circuit feel.
+  Apply with data-theme="science" on <html>.
+  Edit this when: you want to recolor the science pages (neon accent, grid glow, fonts).
+*/
+
+[data-theme="science"] {
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-body: "Exo 2", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #030814;
+  --color-bg-elevated: #061428;
+  --color-surface: #0a1c38;
+  --color-text: #e8f6ff;
+  --color-muted: #7aa0bf;
+  --color-border: rgb(0 212 255 / 0.16);
+
+  --color-accent: #00d4ff;
+  --color-accent-2: #7b61ff;
+  --color-accent-hot: #39e7ff;
+  --color-focus: #7cf4ff;
+  --color-glow: rgb(0 212 255 / 0.4);
+  --color-grid: rgb(0 212 255 / 0.12);
+
+  --color-danger: #ff4d6d;
+  --color-success: #00ffa3;
+
+  --navbar-bg: rgb(3 8 20 / 0.82);
+  --footer-bg: #020610;
+  --gradient-hero: radial-gradient(800px 420px at 50% -10%, rgb(0 212 255 / 0.22), transparent 60%),
+    linear-gradient(180deg, #030814 0%, #05102a 100%);
+
+  --tracking-tight: 0.02em;
+
+  color-scheme: dark;
+}
+
+[data-theme="science"] body {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+    var(--gradient-hero);
+  background-size: 48px 48px, 48px 48px, auto;
+  background-attachment: fixed;
+}
+
+[data-theme="science"] h1,
+[data-theme="science"] h2,
+[data-theme="science"] .wordmark {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="science"] .nav__cta {
+  background: var(--color-accent);
+  color: #021018;
+  box-shadow: 0 0 24px rgb(0 212 255 / 0.35);
+}
+
+[data-theme="science"] .footer {
+  border-top: 1px solid rgb(0 212 255 / 0.2);
+}
+
+[data-theme="science"] ::selection {
+  background: var(--color-accent);
+  color: #021018;
+}

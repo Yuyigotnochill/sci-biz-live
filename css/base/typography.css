@@ -1,0 +1,89 @@
+/*
+  What this controls: font loading and type styles (headings, body, captions, links).
+  Font families swap per theme via --font-display / --font-body in the theme files.
+  Edit this when: you want bigger/smaller type, different weights, or to change the Google Fonts import.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Exo+2:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Orbitron:wght@500;700;800&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap");
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+.wordmark,
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+h1,
+.display-xl {
+  font-size: var(--text-5xl);
+  font-weight: 800;
+}
+
+h2,
+.display-lg {
+  font-size: var(--text-4xl);
+}
+
+h3 {
+  font-size: var(--text-3xl);
+}
+
+h4 {
+  font-size: var(--text-2xl);
+  letter-spacing: 0;
+}
+
+.lede {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  max-width: 42rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.caption,
+.meta {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+a:not(.btn):hover {
+  color: var(--color-accent);
+}
+
+strong {
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}

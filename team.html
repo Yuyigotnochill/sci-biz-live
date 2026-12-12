@@ -1,0 +1,68 @@
+<!--
+  What this controls: the Team page (department filter + member cards).
+  Edit this when: you change the page layout. Members live in /js/data/team.js.
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team — SCI-BIZ</title>
+    <meta
+      name="description"
+      content="Meet the organising team behind SCI-BIZ at Lahore Grammar School, Gujranwala."
+    />
+    <meta property="og:title" content="SCI-BIZ Team" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/logos/sci-biz-wordmark.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/typography.css" />
+    <link rel="stylesheet" href="css/base/layout.css" />
+    <link rel="stylesheet" href="css/themes/home-theme.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/filters.css" />
+    <link rel="stylesheet" href="css/pages/inner.css" />
+    <link rel="stylesheet" href="css/pages/team.css" />
+  </head>
+  <body class="inner-page team-page">
+    <div class="inner-bg" aria-hidden="true"><div class="inner-bg__grid"></div></div>
+
+    <div data-navbar></div>
+
+    <main id="main" class="site-main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">The organisers</p>
+          <h1 id="page-title" class="page-hero__title">The people behind SCI-BIZ.</h1>
+          <p class="lede page-hero__lede">
+            Students and staff from Lahore Grammar School, Gujranwala, running every part of the event.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Team members">
+        <div class="container">
+          <div class="filters__chips team-chips" role="group" aria-label="Filter by department" data-team-filters></div>
+          <div class="team-list" data-team-list aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script type="module" src="js/core/navigation.js"></script>
+    <script type="module" src="js/pages/team.js"></script>
+  </body>
+</html>

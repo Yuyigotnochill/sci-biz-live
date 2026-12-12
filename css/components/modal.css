@@ -1,0 +1,201 @@
+/*
+  What this controls: the category detail pop-up (dialog), its backdrop and its buttons.
+  Edit this when: you want to change the pop-up width, layout or animation.
+*/
+
+.cat-modal {
+    width: 100%;
+    max-width: min(42rem, calc(100vw - 2rem));
+    padding: 0;
+    margin: auto;
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+  }
+  
+  .cat-modal::backdrop {
+    background: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(6px);
+  }
+  
+  .cat-modal[open] .cat-modal__panel {
+    animation: modal-in var(--duration-slow) var(--ease-out) both;
+  }
+  
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  
+  .cat-modal__panel {
+    position: relative;
+    max-height: calc(100dvh - 2rem);
+    padding: var(--space-xl);
+    overflow-y: auto;
+    background: linear-gradient(160deg, var(--color-surface), var(--color-bg-elevated));
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft), 0 0 60px var(--color-glow);
+  }
+  
+  .cat-modal__close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-text);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .cat-modal__close:hover {
+    color: var(--color-bg);
+    background: var(--color-accent);
+  }
+  
+  .cat-modal__close:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  
+  .cat-modal__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding-right: 3rem;
+  }
+  
+  .cat-modal__icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--color-accent);
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  
+  .cat-modal__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+  
+  .cat-modal__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+  }
+  
+  .cat-modal__desc {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
+  }
+  
+  .cat-modal__detail {
+    margin-bottom: var(--space-lg);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+  
+  .cat-modal__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .cat-modal__fact {
+    padding: var(--space-md);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  
+  .cat-modal__fact dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  
+  .cat-modal__fact dd {
+    margin-top: var(--space-2xs);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+  
+  .cat-modal__rules {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-md);
+    border-left: 3px solid var(--color-accent);
+    background: rgb(255 255 255 / 0.03);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  
+  .cat-modal__rules h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-md);
+  }
+  
+  .cat-modal__rules p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  
+  .cat-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  
+  .cat-modal__actions .btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  @media (max-width: 40rem) {
+    .cat-modal {
+      max-width: 100%;
+      margin-bottom: 0;
+    }
+  
+    .cat-modal__panel {
+      padding: var(--space-lg);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+  
+    .cat-modal__actions .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .cat-modal[open] .cat-modal__panel {
+      animation: none;
+    }
+  }
