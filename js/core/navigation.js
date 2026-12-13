@@ -6,6 +6,12 @@
 import { eventConfig } from "../data/event-config.js";
 import "../components/chatbot.js";
 
+// Always start at the top of the page when it is reloaded.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!window.location.hash) window.scrollTo(0, 0);
+window.addEventListener("beforeunload", () => {
+  if (!window.location.hash) window.scrollTo(0, 0);
+});
 
 function currentFile() {
   const path = window.location.pathname;
